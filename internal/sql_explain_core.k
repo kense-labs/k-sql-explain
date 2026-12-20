@@ -1,4 +1,4 @@
-namespace core;
+namespace sql_explain_core;
 
 import std;
 

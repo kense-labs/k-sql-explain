@@ -1,7 +1,7 @@
 namespace sql_explain;
 
 import std;
-import .internal.core;
+import .internal.sql_explain_core;
 
 struct PlanNode {
     ok:           bool = false,
@@ -21,9 +21,9 @@ fn explain_diagnostic(rc: i64) -> const u8[:] {
 
 // Format: "<OP>|cost=<startup>..<total>|rows=<n>"
 fn parse_plan(line: const u8[:]) -> PlanNode {
-    let p1 = core::find_byte(line, 0, 124);
+    let p1 = sql_explain_core::find_byte(line, 0, 124);
     if p1 <= 0 { return PlanNode { ok: false, rc: 1, .. }; }
-    let p2 = core::find_byte(line, p1 + 1, 124);
+    let p2 = sql_explain_core::find_byte(line, p1 + 1, 124);
     if p2 <= p1 + 6 { return PlanNode { ok: false, rc: 1, .. }; }
 
     let op = line[0..p1];
@@ -37,12 +37,12 @@ fn parse_plan(line: const u8[:]) -> PlanNode {
     if p1 + 6 >= p2 || line[p1 + 1..p1 + 6] != "cost=" {
         return PlanNode { ok: false, rc: 1, .. };
     }
-    let dot = core::find_byte(line, p1 + 6, 46);
+    let dot = sql_explain_core::find_byte(line, p1 + 6, 46);
     if dot <= p1 + 6 || dot + 2 >= p2 || line[dot + 1] != 46 {
         return PlanNode { ok: false, rc: 1, .. };
     }
-    let startup_cost = core::parse_nonneg_int(line, p1 + 6, dot);
-    let total_cost = core::parse_nonneg_int(line, dot + 2, p2);
+    let startup_cost = sql_explain_core::parse_nonneg_int(line, p1 + 6, dot);
+    let total_cost = sql_explain_core::parse_nonneg_int(line, dot + 2, p2);
     if startup_cost < 0 || total_cost < 0 {
         return PlanNode { ok: false, rc: 1, .. };
     }
@@ -52,7 +52,7 @@ fn parse_plan(line: const u8[:]) -> PlanNode {
     if p2 + 6 >= line.len || line[p2 + 1..p2 + 6] != "rows=" {
         return PlanNode { ok: false, rc: 1, .. };
     }
-    let rows = core::parse_nonneg_int(line, p2 + 6, line.len);
+    let rows = sql_explain_core::parse_nonneg_int(line, p2 + 6, line.len);
     if rows <= 0 {
         return PlanNode { ok: false, rc: 3, .. };
     }
