@@ -1,0 +1,8 @@
+{
+  "scope": "SQL EXPLAIN 查询计划解析器，解析算子类型、startup..total 代价与估计行数，拒绝 total < startup 或非正行数。",
+  "domain": "算子类型 0..3、startup 0..3、total 0..3 与估计行数 0..2 共 64 组计划节点。",
+  "mutant": [
+    "    if total_cost < startup_cost {",
+    "    if total_cost <= startup_cost {"
+  ]
+}
