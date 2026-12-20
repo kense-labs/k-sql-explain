@@ -1,6 +1,6 @@
 # k-sql-explain
 
-K0616 · 查询计划解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0616 · 查询计划解析 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SQL EXPLAIN 查询计划解析器，解析算子类型、startup..total 代价与估计行数，拒绝 total < startup 或非正行数。
 
@@ -11,7 +11,7 @@ SQL EXPLAIN 查询计划解析器，解析算子类型、startup..total 代价�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sql_explain;`：
 
 ```sh
-k add kense-labs/k-sql-explain --version "^0.1.0"
+k add kense-labs/k-sql-explain --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `d20b57f39577fe1b183a862280e25ac06b8d36fc`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c24cdfd4fa14633e25da1b1894e1190cf198ef0f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为SQL EXPLAIN 查询计划解析器，解析算子类型、startup..total 代价与估计行数，拒绝 total < startup 或非正行数。
 - [独立判据及枚举](model.k) 生成 54 个观察值，期望为真的有 12 个，为假的有 42 个。
 - 输入边界为算子类型 0..3、startup 0..3、total 0..3 与估计行数 0..2 共 64 组计划节点。
